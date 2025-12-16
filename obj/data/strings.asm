@@ -166,7 +166,7 @@ __str_0:
 	.ascii "A REMAKE BY"
 	.db 0x00
 __str_1:
-	.ascii "    DAVE MOORE (C) 2024   "
+	.ascii "  DAVE MOORE (C) 2024/2025 "
 	.db 0x00
 __str_2:
 	.ascii "BASED ON TRANSVERSION BY"

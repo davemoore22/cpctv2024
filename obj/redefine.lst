@@ -366,13 +366,13 @@
                             366 ;src/redefine.c:114: char key[2] = "", ascii;
    019C 21 02 00      [10]  367 	ld	hl, #0x0002
    019F 39            [11]  368 	add	hl, sp
-   01A0 DD 75 F8      [19]  369 	ld	-8 (ix), l
-   01A3 DD 74 F9      [19]  370 	ld	-7 (ix), h
+   01A0 DD 75 FA      [19]  369 	ld	-6 (ix), l
+   01A3 DD 74 FB      [19]  370 	ld	-5 (ix), h
    01A6 36 00         [10]  371 	ld	(hl), #0x00
-   01A8 DD 7E F8      [19]  372 	ld	a, -8 (ix)
+   01A8 DD 7E FA      [19]  372 	ld	a, -6 (ix)
    01AB C6 01         [ 7]  373 	add	a, #0x01
    01AD DD 77 FE      [19]  374 	ld	-2 (ix), a
-   01B0 DD 7E F9      [19]  375 	ld	a, -7 (ix)
+   01B0 DD 7E FB      [19]  375 	ld	a, -5 (ix)
    01B3 CE 00         [ 7]  376 	adc	a, #0x00
    01B5 DD 77 FF      [19]  377 	ld	-1 (ix), a
    01B8 DD 6E FE      [19]  378 	ld	l,-2 (ix)
@@ -398,10 +398,10 @@
    01D7 F1            [10]  398 	pop	af
    01D8 C1            [10]  399 	pop	bc
                             400 ;src/redefine.c:120: for (u8 i = KEY_UP; i < JOY_UP; i++) {
-   01D9 DD 7E F8      [19]  401 	ld	a, -8 (ix)
-   01DC DD 77 FA      [19]  402 	ld	-6 (ix), a
-   01DF DD 7E F9      [19]  403 	ld	a, -7 (ix)
-   01E2 DD 77 FB      [19]  404 	ld	-5 (ix), a
+   01D9 DD 7E FA      [19]  401 	ld	a, -6 (ix)
+   01DC DD 77 FC      [19]  402 	ld	-4 (ix), a
+   01DF DD 7E FB      [19]  403 	ld	a, -5 (ix)
+   01E2 DD 77 FD      [19]  404 	ld	-3 (ix), a
    01E5 DD 71 F7      [19]  405 	ld	-9 (ix), c
    01E8 DD 36 F3 00   [19]  406 	ld	-13 (ix), #0x00
    01EC                     407 00115$:
@@ -410,12 +410,12 @@
    01F1 D2r4Dr03      [10]  410 	jp	NC, 00113$
                             411 ;src/redefine.c:122: str = g_strings[i + 51];
    01F4 DD 7E F3      [19]  412 	ld	a, -13 (ix)
-   01F7 DD 77 FC      [19]  413 	ld	-4 (ix), a
-   01FA DD 36 FD 00   [19]  414 	ld	-3 (ix), #0x00
-   01FE DD 7E FC      [19]  415 	ld	a, -4 (ix)
+   01F7 DD 77 F8      [19]  413 	ld	-8 (ix), a
+   01FA DD 36 F9 00   [19]  414 	ld	-7 (ix), #0x00
+   01FE DD 7E F8      [19]  415 	ld	a, -8 (ix)
    0201 C6 33         [ 7]  416 	add	a, #0x33
    0203 6F            [ 4]  417 	ld	l, a
-   0204 DD 7E FD      [19]  418 	ld	a, -3 (ix)
+   0204 DD 7E F9      [19]  418 	ld	a, -7 (ix)
    0207 CE 00         [ 7]  419 	adc	a, #0x00
    0209 67            [ 4]  420 	ld	h, a
    020A 29            [11]  421 	add	hl, hl
@@ -463,20 +463,20 @@
    024E F1            [10]  463 	pop	af
    024F 33            [ 6]  464 	inc	sp
                             465 ;src/redefine.c:127: if (controls[i] == Key_CursorLeft) {
-   0250 DD 6E FC      [19]  466 	ld	l,-4 (ix)
-   0253 DD 66 FD      [19]  467 	ld	h,-3 (ix)
+   0250 DD 6E F8      [19]  466 	ld	l,-8 (ix)
+   0253 DD 66 F9      [19]  467 	ld	h,-7 (ix)
    0256 29            [11]  468 	add	hl, hl
    0257 11r00r00      [10]  469 	ld	de, #_controls
    025A 19            [11]  470 	add	hl, de
    025B 7E            [ 7]  471 	ld	a, (hl)
-   025C DD 77 FC      [19]  472 	ld	-4 (ix), a
+   025C DD 77 F8      [19]  472 	ld	-8 (ix), a
    025F 23            [ 6]  473 	inc	hl
    0260 7E            [ 7]  474 	ld	a, (hl)
-   0261 DD 77 FD      [19]  475 	ld	-3 (ix), a
-   0264 DD 7E FC      [19]  476 	ld	a, -4 (ix)
+   0261 DD 77 F9      [19]  475 	ld	-7 (ix), a
+   0264 DD 7E F8      [19]  476 	ld	a, -8 (ix)
    0267 3D            [ 4]  477 	dec	a
    0268 20 23         [12]  478 	jr	NZ,00111$
-   026A DD 7E FD      [19]  479 	ld	a, -3 (ix)
+   026A DD 7E F9      [19]  479 	ld	a, -7 (ix)
    026D 3D            [ 4]  480 	dec	a
    026E 20 1D         [12]  481 	jr	NZ,00111$
                             482 ;src/redefine.c:128: v_print(g_strings[64], redefine_loc.x + 35, y, col);
@@ -497,10 +497,10 @@
    028A C3r3Fr03      [10]  497 	jp	00112$
    028D                     498 00111$:
                             499 ;src/redefine.c:129: } else if (controls[i] == Key_CursorRight) {
-   028D DD 7E FC      [19]  500 	ld	a, -4 (ix)
+   028D DD 7E F8      [19]  500 	ld	a, -8 (ix)
    0290 B7            [ 4]  501 	or	a, a
    0291 20 24         [12]  502 	jr	NZ,00108$
-   0293 DD 7E FD      [19]  503 	ld	a, -3 (ix)
+   0293 DD 7E F9      [19]  503 	ld	a, -7 (ix)
    0296 D6 02         [ 7]  504 	sub	a, #0x02
    0298 20 1D         [12]  505 	jr	NZ,00108$
                             506 ;src/redefine.c:130: v_print(g_strings[65], redefine_loc.x + 35, y, col);
@@ -521,10 +521,10 @@
    02B4 C3r3Fr03      [10]  521 	jp	00112$
    02B7                     522 00108$:
                             523 ;src/redefine.c:131: } else if (controls[i] == Key_CursorUp) {
-   02B7 DD 7E FC      [19]  524 	ld	a, -4 (ix)
+   02B7 DD 7E F8      [19]  524 	ld	a, -8 (ix)
    02BA B7            [ 4]  525 	or	a, a
    02BB 20 22         [12]  526 	jr	NZ,00105$
-   02BD DD 7E FD      [19]  527 	ld	a, -3 (ix)
+   02BD DD 7E F9      [19]  527 	ld	a, -7 (ix)
    02C0 3D            [ 4]  528 	dec	a
    02C1 20 1C         [12]  529 	jr	NZ,00105$
                             530 ;src/redefine.c:132: v_print(g_strings[62], redefine_loc.x + 35, y, col);
@@ -545,10 +545,10 @@
    02DD 18 60         [12]  545 	jr	00112$
    02DF                     546 00105$:
                             547 ;src/redefine.c:133: } else if (controls[i] == Key_CursorDown) {
-   02DF DD 7E FC      [19]  548 	ld	a, -4 (ix)
+   02DF DD 7E F8      [19]  548 	ld	a, -8 (ix)
    02E2 B7            [ 4]  549 	or	a, a
    02E3 20 23         [12]  550 	jr	NZ,00102$
-   02E5 DD 7E FD      [19]  551 	ld	a, -3 (ix)
+   02E5 DD 7E F9      [19]  551 	ld	a, -7 (ix)
    02E8 D6 04         [ 7]  552 	sub	a, #0x04
    02EA 20 1C         [12]  553 	jr	NZ,00102$
                             554 ;src/redefine.c:134: v_print(g_strings[63], redefine_loc.x + 35, y, col);
@@ -569,15 +569,15 @@
    0306 18 37         [12]  569 	jr	00112$
    0308                     570 00102$:
                             571 ;src/redefine.c:136: ascii = u_map_key_to_char(controls[i]);
-   0308 DD 6E FC      [19]  572 	ld	l,-4 (ix)
-   030B DD 66 FD      [19]  573 	ld	h,-3 (ix)
+   0308 DD 6E F8      [19]  572 	ld	l,-8 (ix)
+   030B DD 66 F9      [19]  573 	ld	h,-7 (ix)
    030E E5            [11]  574 	push	hl
    030F CDr00r00      [17]  575 	call	_u_map_key_to_char
    0312 F1            [10]  576 	pop	af
    0313 4D            [ 4]  577 	ld	c, l
                             578 ;src/redefine.c:137: key[0] = ascii;
-   0314 DD 6E F8      [19]  579 	ld	l,-8 (ix)
-   0317 DD 66 F9      [19]  580 	ld	h,-7 (ix)
+   0314 DD 6E FA      [19]  579 	ld	l,-6 (ix)
+   0317 DD 66 FB      [19]  580 	ld	h,-5 (ix)
    031A 71            [ 7]  581 	ld	(hl), c
                             582 ;src/redefine.c:138: key[1] = '\0';
    031B DD 6E FE      [19]  583 	ld	l,-2 (ix)
@@ -587,8 +587,8 @@
    0323 3Ar72r01      [13]  587 	ld	a, (#_redefine_loc + 0)
    0326 C6 2B         [ 7]  588 	add	a, #0x2b
    0328 57            [ 4]  589 	ld	d, a
-   0329 DD 4E FA      [19]  590 	ld	c,-6 (ix)
-   032C DD 46 FB      [19]  591 	ld	b,-5 (ix)
+   0329 DD 4E FC      [19]  590 	ld	c,-4 (ix)
+   032C DD 46 FD      [19]  591 	ld	b,-3 (ix)
    032F DD 66 F4      [19]  592 	ld	h, -12 (ix)
    0332 DD 6E F7      [19]  593 	ld	l, -9 (ix)
    0335 E5            [11]  594 	push	hl

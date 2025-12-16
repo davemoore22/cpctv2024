@@ -413,29 +413,28 @@ _c_can_continue::
 	jr	Z,00105$
 ;src/victory.c:95: return false;
 	ld	l, #0x00
-;src/victory.c:98: return false;
 	ret
-;src/victory.c:102: void c_scr_stop(void) {
+;src/victory.c:100: void c_scr_stop(void) {
 ;	---------------------------------
 ; Function c_scr_stop
 ; ---------------------------------
 _c_scr_stop::
-;src/victory.c:104: v_wipe_scr(true);
+;src/victory.c:102: v_wipe_scr(true);
 	ld	a, #0x01
 	push	af
 	inc	sp
 	call	_v_wipe_scr
 	inc	sp
-;src/victory.c:106: g_music_sfx = music;
+;src/victory.c:104: g_music_sfx = music;
 	ld	a,(#_music + 0)
 	ld	(#_g_music_sfx + 0),a
 	ret
-;src/victory.c:110: static void c_draw_victory(void) {
+;src/victory.c:108: static void c_draw_victory(void) {
 ;	---------------------------------
 ; Function c_draw_victory
 ; ---------------------------------
 _c_draw_victory:
-;src/victory.c:113: cpct_zx7b_decrunch_s(VIDEO_MEM_END, img_victory_end);
+;src/victory.c:111: cpct_zx7b_decrunch_s(VIDEO_MEM_END, img_victory_end);
 	ld	hl, #(_img_victory + 0x1150)
 	push	hl
 	ld	hl, #0xffff

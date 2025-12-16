@@ -139,32 +139,32 @@ _h_enter_start::
 	add	a, a
 	add	a, c
 	add	a, a
-	ld	-3 (ix), a
+	ld	-5 (ix), a
 ;src/hiscore.c:56: char name[4] = "", key;
 	ld	hl, #0x0000
 	add	hl, sp
-	ld	-7 (ix), l
-	ld	-6 (ix), h
+	ld	-2 (ix), l
+	ld	-1 (ix), h
 	ld	(hl), #0x00
-	ld	c,-7 (ix)
-	ld	b,-6 (ix)
+	ld	c,-2 (ix)
+	ld	b,-1 (ix)
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-	ld	c,-7 (ix)
-	ld	b,-6 (ix)
+	ld	c,-2 (ix)
+	ld	b,-1 (ix)
 	inc	bc
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-	ld	a, -7 (ix)
+	ld	a, -2 (ix)
 	add	a, #0x03
-	ld	-5 (ix), a
-	ld	a, -6 (ix)
-	adc	a, #0x00
 	ld	-4 (ix), a
-	ld	l,-5 (ix)
-	ld	h,-4 (ix)
+	ld	a, -1 (ix)
+	adc	a, #0x00
+	ld	-3 (ix), a
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	ld	(hl), #0x00
 ;src/hiscore.c:57: u8 len = 0;
 	ld	-10 (ix), #0x00
@@ -195,7 +195,7 @@ _h_enter_start::
 	xor	a, a
 	push	af
 	inc	sp
-	ld	a, -3 (ix)
+	ld	a, -5 (ix)
 	push	af
 	inc	sp
 	push	bc
@@ -203,7 +203,7 @@ _h_enter_start::
 	pop	af
 	pop	af
 ;src/hiscore.c:70: v_print_c(g_strings[101], y += (LINE_P_H * 3), FONT_BLUE);
-	ld	a, -3 (ix)
+	ld	a, -5 (ix)
 	add	a, #0x12
 	ld	b, a
 	ld	c, b
@@ -241,12 +241,12 @@ _h_enter_start::
 	add	a, a
 	add	a, c
 	add	a, a
-	ld	-3 (ix), a
+	ld	-5 (ix), a
 ;src/hiscore.c:76: while (len <= 2) {
-	ld	a, -7 (ix)
-	ld	-2 (ix), a
-	ld	a, -6 (ix)
-	ld	-1 (ix), a
+	ld	a, -2 (ix)
+	ld	-7 (ix), a
+	ld	a, -1 (ix)
+	ld	-6 (ix), a
 00113$:
 	ld	a, #0x02
 	sub	a, -10 (ix)
@@ -271,7 +271,7 @@ _h_enter_start::
 	ld	a, #0x02
 	push	af
 	inc	sp
-	ld	d, -3 (ix)
+	ld	d, -5 (ix)
 	ld	e,#0x24
 	push	de
 	push	bc
@@ -280,12 +280,12 @@ _h_enter_start::
 	pop	af
 	inc	sp
 ;src/hiscore.c:82: v_print(name, 36, y, FONT_WHITE);
-	ld	c,-2 (ix)
-	ld	b,-1 (ix)
+	ld	c,-7 (ix)
+	ld	b,-6 (ix)
 	ld	a, #0x02
 	push	af
 	inc	sp
-	ld	d, -3 (ix)
+	ld	d, -5 (ix)
 	ld	e,#0x24
 	push	de
 	push	bc
@@ -307,10 +307,10 @@ _h_enter_start::
 ;src/hiscore.c:89: --len;
 	dec	-10 (ix)
 ;src/hiscore.c:90: name[len] = '\0';
-	ld	a, -7 (ix)
+	ld	a, -2 (ix)
 	add	a, -10 (ix)
 	ld	c, a
-	ld	a, -6 (ix)
+	ld	a, -1 (ix)
 	adc	a, #0x00
 	ld	b, a
 	xor	a, a
@@ -332,10 +332,10 @@ _h_enter_start::
 	sub	a, c
 	jr	C,00110$
 ;src/hiscore.c:96: name[len] = key;
-	ld	a, -7 (ix)
+	ld	a, -2 (ix)
 	add	a, -10 (ix)
 	ld	l, a
-	ld	a, -6 (ix)
+	ld	a, -1 (ix)
 	adc	a, #0x00
 	ld	h, a
 	ld	(hl), c
@@ -359,8 +359,8 @@ _h_enter_start::
 	jp	00113$
 00115$:
 ;src/hiscore.c:113: name[3] = '\0';
-	ld	l,-5 (ix)
-	ld	h,-4 (ix)
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	ld	(hl), #0x00
 ;src/hiscore.c:114: if (g_current_score > g_hiscores[0].score) {
 	ld	bc, (#(_g_hiscores + 0x0004) + 0)
@@ -376,8 +376,8 @@ _h_enter_start::
 	sbc	a, 3 (iy)
 	jr	NC,00119$
 ;src/hiscore.c:115: h_insert(name, g_current_score, 0);
-	ld	c,-7 (ix)
-	ld	b,-6 (ix)
+	ld	c,-2 (ix)
+	ld	b,-1 (ix)
 	xor	a, a
 	push	af
 	inc	sp

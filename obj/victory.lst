@@ -413,35 +413,34 @@
    0202 28 E6         [12]  413 	jr	Z,00105$
                             414 ;src/victory.c:95: return false;
    0204 2E 00         [ 7]  415 	ld	l, #0x00
-                            416 ;src/victory.c:98: return false;
-   0206 C9            [10]  417 	ret
-                            418 ;src/victory.c:102: void c_scr_stop(void) {
-                            419 ;	---------------------------------
-                            420 ; Function c_scr_stop
-                            421 ; ---------------------------------
-   0207                     422 _c_scr_stop::
-                            423 ;src/victory.c:104: v_wipe_scr(true);
-   0207 3E 01         [ 7]  424 	ld	a, #0x01
-   0209 F5            [11]  425 	push	af
-   020A 33            [ 6]  426 	inc	sp
-   020B CDr00r00      [17]  427 	call	_v_wipe_scr
-   020E 33            [ 6]  428 	inc	sp
-                            429 ;src/victory.c:106: g_music_sfx = music;
-   020F 3Ar00r00      [13]  430 	ld	a,(#_music + 0)
-   0212 32r00r00      [13]  431 	ld	(#_g_music_sfx + 0),a
-   0215 C9            [10]  432 	ret
-                            433 ;src/victory.c:110: static void c_draw_victory(void) {
-                            434 ;	---------------------------------
-                            435 ; Function c_draw_victory
-                            436 ; ---------------------------------
-   0216                     437 _c_draw_victory:
-                            438 ;src/victory.c:113: cpct_zx7b_decrunch_s(VIDEO_MEM_END, img_victory_end);
-   0216 21r50r11      [10]  439 	ld	hl, #(_img_victory + 0x1150)
-   0219 E5            [11]  440 	push	hl
-   021A 21 FF FF      [10]  441 	ld	hl, #0xffff
-   021D E5            [11]  442 	push	hl
-   021E CDr00r00      [17]  443 	call	_cpct_zx7b_decrunch_s
-   0221 C9            [10]  444 	ret
-                            445 	.area _CODE
-                            446 	.area _INITIALIZER
-                            447 	.area _CABS (ABS)
+   0206 C9            [10]  416 	ret
+                            417 ;src/victory.c:100: void c_scr_stop(void) {
+                            418 ;	---------------------------------
+                            419 ; Function c_scr_stop
+                            420 ; ---------------------------------
+   0207                     421 _c_scr_stop::
+                            422 ;src/victory.c:102: v_wipe_scr(true);
+   0207 3E 01         [ 7]  423 	ld	a, #0x01
+   0209 F5            [11]  424 	push	af
+   020A 33            [ 6]  425 	inc	sp
+   020B CDr00r00      [17]  426 	call	_v_wipe_scr
+   020E 33            [ 6]  427 	inc	sp
+                            428 ;src/victory.c:104: g_music_sfx = music;
+   020F 3Ar00r00      [13]  429 	ld	a,(#_music + 0)
+   0212 32r00r00      [13]  430 	ld	(#_g_music_sfx + 0),a
+   0215 C9            [10]  431 	ret
+                            432 ;src/victory.c:108: static void c_draw_victory(void) {
+                            433 ;	---------------------------------
+                            434 ; Function c_draw_victory
+                            435 ; ---------------------------------
+   0216                     436 _c_draw_victory:
+                            437 ;src/victory.c:111: cpct_zx7b_decrunch_s(VIDEO_MEM_END, img_victory_end);
+   0216 21r50r11      [10]  438 	ld	hl, #(_img_victory + 0x1150)
+   0219 E5            [11]  439 	push	hl
+   021A 21 FF FF      [10]  440 	ld	hl, #0xffff
+   021D E5            [11]  441 	push	hl
+   021E CDr00r00      [17]  442 	call	_cpct_zx7b_decrunch_s
+   0221 C9            [10]  443 	ret
+                            444 	.area _CODE
+                            445 	.area _INITIALIZER
+                            446 	.area _CABS (ABS)

@@ -139,32 +139,32 @@
    0056 87            [ 4]  139 	add	a, a
    0057 81            [ 4]  140 	add	a, c
    0058 87            [ 4]  141 	add	a, a
-   0059 DD 77 FD      [19]  142 	ld	-3 (ix), a
+   0059 DD 77 FB      [19]  142 	ld	-5 (ix), a
                             143 ;src/hiscore.c:56: char name[4] = "", key;
    005C 21 00 00      [10]  144 	ld	hl, #0x0000
    005F 39            [11]  145 	add	hl, sp
-   0060 DD 75 F9      [19]  146 	ld	-7 (ix), l
-   0063 DD 74 FA      [19]  147 	ld	-6 (ix), h
+   0060 DD 75 FE      [19]  146 	ld	-2 (ix), l
+   0063 DD 74 FF      [19]  147 	ld	-1 (ix), h
    0066 36 00         [10]  148 	ld	(hl), #0x00
-   0068 DD 4E F9      [19]  149 	ld	c,-7 (ix)
-   006B DD 46 FA      [19]  150 	ld	b,-6 (ix)
+   0068 DD 4E FE      [19]  149 	ld	c,-2 (ix)
+   006B DD 46 FF      [19]  150 	ld	b,-1 (ix)
    006E 03            [ 6]  151 	inc	bc
    006F AF            [ 4]  152 	xor	a, a
    0070 02            [ 7]  153 	ld	(bc), a
-   0071 DD 4E F9      [19]  154 	ld	c,-7 (ix)
-   0074 DD 46 FA      [19]  155 	ld	b,-6 (ix)
+   0071 DD 4E FE      [19]  154 	ld	c,-2 (ix)
+   0074 DD 46 FF      [19]  155 	ld	b,-1 (ix)
    0077 03            [ 6]  156 	inc	bc
    0078 03            [ 6]  157 	inc	bc
    0079 AF            [ 4]  158 	xor	a, a
    007A 02            [ 7]  159 	ld	(bc), a
-   007B DD 7E F9      [19]  160 	ld	a, -7 (ix)
+   007B DD 7E FE      [19]  160 	ld	a, -2 (ix)
    007E C6 03         [ 7]  161 	add	a, #0x03
-   0080 DD 77 FB      [19]  162 	ld	-5 (ix), a
-   0083 DD 7E FA      [19]  163 	ld	a, -6 (ix)
+   0080 DD 77 FC      [19]  162 	ld	-4 (ix), a
+   0083 DD 7E FF      [19]  163 	ld	a, -1 (ix)
    0086 CE 00         [ 7]  164 	adc	a, #0x00
-   0088 DD 77 FC      [19]  165 	ld	-4 (ix), a
-   008B DD 6E FB      [19]  166 	ld	l,-5 (ix)
-   008E DD 66 FC      [19]  167 	ld	h,-4 (ix)
+   0088 DD 77 FD      [19]  165 	ld	-3 (ix), a
+   008B DD 6E FC      [19]  166 	ld	l,-4 (ix)
+   008E DD 66 FD      [19]  167 	ld	h,-3 (ix)
    0091 36 00         [10]  168 	ld	(hl), #0x00
                             169 ;src/hiscore.c:57: u8 len = 0;
    0093 DD 36 F6 00   [19]  170 	ld	-10 (ix), #0x00
@@ -195,7 +195,7 @@
    00CB AF            [ 4]  195 	xor	a, a
    00CC F5            [11]  196 	push	af
    00CD 33            [ 6]  197 	inc	sp
-   00CE DD 7E FD      [19]  198 	ld	a, -3 (ix)
+   00CE DD 7E FB      [19]  198 	ld	a, -5 (ix)
    00D1 F5            [11]  199 	push	af
    00D2 33            [ 6]  200 	inc	sp
    00D3 C5            [11]  201 	push	bc
@@ -203,7 +203,7 @@
    00D7 F1            [10]  203 	pop	af
    00D8 F1            [10]  204 	pop	af
                             205 ;src/hiscore.c:70: v_print_c(g_strings[101], y += (LINE_P_H * 3), FONT_BLUE);
-   00D9 DD 7E FD      [19]  206 	ld	a, -3 (ix)
+   00D9 DD 7E FB      [19]  206 	ld	a, -5 (ix)
    00DC C6 12         [ 7]  207 	add	a, #0x12
    00DE 47            [ 4]  208 	ld	b, a
    00DF 48            [ 4]  209 	ld	c, b
@@ -241,12 +241,12 @@
    010D 87            [ 4]  241 	add	a, a
    010E 81            [ 4]  242 	add	a, c
    010F 87            [ 4]  243 	add	a, a
-   0110 DD 77 FD      [19]  244 	ld	-3 (ix), a
+   0110 DD 77 FB      [19]  244 	ld	-5 (ix), a
                             245 ;src/hiscore.c:76: while (len <= 2) {
-   0113 DD 7E F9      [19]  246 	ld	a, -7 (ix)
-   0116 DD 77 FE      [19]  247 	ld	-2 (ix), a
-   0119 DD 7E FA      [19]  248 	ld	a, -6 (ix)
-   011C DD 77 FF      [19]  249 	ld	-1 (ix), a
+   0113 DD 7E FE      [19]  246 	ld	a, -2 (ix)
+   0116 DD 77 F9      [19]  247 	ld	-7 (ix), a
+   0119 DD 7E FF      [19]  248 	ld	a, -1 (ix)
+   011C DD 77 FA      [19]  249 	ld	-6 (ix), a
    011F                     250 00113$:
    011F 3E 02         [ 7]  251 	ld	a, #0x02
    0121 DD 96 F6      [19]  252 	sub	a, -10 (ix)
@@ -271,7 +271,7 @@
    0143 3E 02         [ 7]  271 	ld	a, #0x02
    0145 F5            [11]  272 	push	af
    0146 33            [ 6]  273 	inc	sp
-   0147 DD 56 FD      [19]  274 	ld	d, -3 (ix)
+   0147 DD 56 FB      [19]  274 	ld	d, -5 (ix)
    014A 1E 24         [ 7]  275 	ld	e,#0x24
    014C D5            [11]  276 	push	de
    014D C5            [11]  277 	push	bc
@@ -280,12 +280,12 @@
    0152 F1            [10]  280 	pop	af
    0153 33            [ 6]  281 	inc	sp
                             282 ;src/hiscore.c:82: v_print(name, 36, y, FONT_WHITE);
-   0154 DD 4E FE      [19]  283 	ld	c,-2 (ix)
-   0157 DD 46 FF      [19]  284 	ld	b,-1 (ix)
+   0154 DD 4E F9      [19]  283 	ld	c,-7 (ix)
+   0157 DD 46 FA      [19]  284 	ld	b,-6 (ix)
    015A 3E 02         [ 7]  285 	ld	a, #0x02
    015C F5            [11]  286 	push	af
    015D 33            [ 6]  287 	inc	sp
-   015E DD 56 FD      [19]  288 	ld	d, -3 (ix)
+   015E DD 56 FB      [19]  288 	ld	d, -5 (ix)
    0161 1E 24         [ 7]  289 	ld	e,#0x24
    0163 D5            [11]  290 	push	de
    0164 C5            [11]  291 	push	bc
@@ -307,10 +307,10 @@
                             307 ;src/hiscore.c:89: --len;
    017E DD 35 F6      [23]  308 	dec	-10 (ix)
                             309 ;src/hiscore.c:90: name[len] = '\0';
-   0181 DD 7E F9      [19]  310 	ld	a, -7 (ix)
+   0181 DD 7E FE      [19]  310 	ld	a, -2 (ix)
    0184 DD 86 F6      [19]  311 	add	a, -10 (ix)
    0187 4F            [ 4]  312 	ld	c, a
-   0188 DD 7E FA      [19]  313 	ld	a, -6 (ix)
+   0188 DD 7E FF      [19]  313 	ld	a, -1 (ix)
    018B CE 00         [ 7]  314 	adc	a, #0x00
    018D 47            [ 4]  315 	ld	b, a
    018E AF            [ 4]  316 	xor	a, a
@@ -332,10 +332,10 @@
    01A1 91            [ 4]  332 	sub	a, c
    01A2 38 11         [12]  333 	jr	C,00110$
                             334 ;src/hiscore.c:96: name[len] = key;
-   01A4 DD 7E F9      [19]  335 	ld	a, -7 (ix)
+   01A4 DD 7E FE      [19]  335 	ld	a, -2 (ix)
    01A7 DD 86 F6      [19]  336 	add	a, -10 (ix)
    01AA 6F            [ 4]  337 	ld	l, a
-   01AB DD 7E FA      [19]  338 	ld	a, -6 (ix)
+   01AB DD 7E FF      [19]  338 	ld	a, -1 (ix)
    01AE CE 00         [ 7]  339 	adc	a, #0x00
    01B0 67            [ 4]  340 	ld	h, a
    01B1 71            [ 7]  341 	ld	(hl), c
@@ -359,8 +359,8 @@
    01D2 C3r1Fr01      [10]  359 	jp	00113$
    01D5                     360 00115$:
                             361 ;src/hiscore.c:113: name[3] = '\0';
-   01D5 DD 6E FB      [19]  362 	ld	l,-5 (ix)
-   01D8 DD 66 FC      [19]  363 	ld	h,-4 (ix)
+   01D5 DD 6E FC      [19]  362 	ld	l,-4 (ix)
+   01D8 DD 66 FD      [19]  363 	ld	h,-3 (ix)
    01DB 36 00         [10]  364 	ld	(hl), #0x00
                             365 ;src/hiscore.c:114: if (g_current_score > g_hiscores[0].score) {
    01DD ED 4Br04r00   [20]  366 	ld	bc, (#(_g_hiscores + 0x0004) + 0)
@@ -376,8 +376,8 @@
    01F6 FD 9E 03      [19]  376 	sbc	a, 3 (iy)
    01F9 30 1D         [12]  377 	jr	NC,00119$
                             378 ;src/hiscore.c:115: h_insert(name, g_current_score, 0);
-   01FB DD 4E F9      [19]  379 	ld	c,-7 (ix)
-   01FE DD 46 FA      [19]  380 	ld	b,-6 (ix)
+   01FB DD 4E FE      [19]  379 	ld	c,-2 (ix)
+   01FE DD 46 FF      [19]  380 	ld	b,-1 (ix)
    0201 AF            [ 4]  381 	xor	a, a
    0202 F5            [11]  382 	push	af
    0203 33            [ 6]  383 	inc	sp

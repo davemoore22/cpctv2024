@@ -366,13 +366,13 @@ _h_draw_redefine:
 ;src/redefine.c:114: char key[2] = "", ascii;
 	ld	hl, #0x0002
 	add	hl, sp
-	ld	-8 (ix), l
-	ld	-7 (ix), h
+	ld	-6 (ix), l
+	ld	-5 (ix), h
 	ld	(hl), #0x00
-	ld	a, -8 (ix)
+	ld	a, -6 (ix)
 	add	a, #0x01
 	ld	-2 (ix), a
-	ld	a, -7 (ix)
+	ld	a, -5 (ix)
 	adc	a, #0x00
 	ld	-1 (ix), a
 	ld	l,-2 (ix)
@@ -398,10 +398,10 @@ _h_draw_redefine:
 	pop	af
 	pop	bc
 ;src/redefine.c:120: for (u8 i = KEY_UP; i < JOY_UP; i++) {
-	ld	a, -8 (ix)
-	ld	-6 (ix), a
-	ld	a, -7 (ix)
-	ld	-5 (ix), a
+	ld	a, -6 (ix)
+	ld	-4 (ix), a
+	ld	a, -5 (ix)
+	ld	-3 (ix), a
 	ld	-9 (ix), c
 	ld	-13 (ix), #0x00
 00115$:
@@ -410,12 +410,12 @@ _h_draw_redefine:
 	jp	NC, 00113$
 ;src/redefine.c:122: str = g_strings[i + 51];
 	ld	a, -13 (ix)
-	ld	-4 (ix), a
-	ld	-3 (ix), #0x00
-	ld	a, -4 (ix)
+	ld	-8 (ix), a
+	ld	-7 (ix), #0x00
+	ld	a, -8 (ix)
 	add	a, #0x33
 	ld	l, a
-	ld	a, -3 (ix)
+	ld	a, -7 (ix)
 	adc	a, #0x00
 	ld	h, a
 	add	hl, hl
@@ -463,20 +463,20 @@ _h_draw_redefine:
 	pop	af
 	inc	sp
 ;src/redefine.c:127: if (controls[i] == Key_CursorLeft) {
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	add	hl, hl
 	ld	de, #_controls
 	add	hl, de
 	ld	a, (hl)
-	ld	-4 (ix), a
+	ld	-8 (ix), a
 	inc	hl
 	ld	a, (hl)
-	ld	-3 (ix), a
-	ld	a, -4 (ix)
+	ld	-7 (ix), a
+	ld	a, -8 (ix)
 	dec	a
 	jr	NZ,00111$
-	ld	a, -3 (ix)
+	ld	a, -7 (ix)
 	dec	a
 	jr	NZ,00111$
 ;src/redefine.c:128: v_print(g_strings[64], redefine_loc.x + 35, y, col);
@@ -497,10 +497,10 @@ _h_draw_redefine:
 	jp	00112$
 00111$:
 ;src/redefine.c:129: } else if (controls[i] == Key_CursorRight) {
-	ld	a, -4 (ix)
+	ld	a, -8 (ix)
 	or	a, a
 	jr	NZ,00108$
-	ld	a, -3 (ix)
+	ld	a, -7 (ix)
 	sub	a, #0x02
 	jr	NZ,00108$
 ;src/redefine.c:130: v_print(g_strings[65], redefine_loc.x + 35, y, col);
@@ -521,10 +521,10 @@ _h_draw_redefine:
 	jp	00112$
 00108$:
 ;src/redefine.c:131: } else if (controls[i] == Key_CursorUp) {
-	ld	a, -4 (ix)
+	ld	a, -8 (ix)
 	or	a, a
 	jr	NZ,00105$
-	ld	a, -3 (ix)
+	ld	a, -7 (ix)
 	dec	a
 	jr	NZ,00105$
 ;src/redefine.c:132: v_print(g_strings[62], redefine_loc.x + 35, y, col);
@@ -545,10 +545,10 @@ _h_draw_redefine:
 	jr	00112$
 00105$:
 ;src/redefine.c:133: } else if (controls[i] == Key_CursorDown) {
-	ld	a, -4 (ix)
+	ld	a, -8 (ix)
 	or	a, a
 	jr	NZ,00102$
-	ld	a, -3 (ix)
+	ld	a, -7 (ix)
 	sub	a, #0x04
 	jr	NZ,00102$
 ;src/redefine.c:134: v_print(g_strings[63], redefine_loc.x + 35, y, col);
@@ -569,15 +569,15 @@ _h_draw_redefine:
 	jr	00112$
 00102$:
 ;src/redefine.c:136: ascii = u_map_key_to_char(controls[i]);
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	push	hl
 	call	_u_map_key_to_char
 	pop	af
 	ld	c, l
 ;src/redefine.c:137: key[0] = ascii;
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
+	ld	l,-6 (ix)
+	ld	h,-5 (ix)
 	ld	(hl), c
 ;src/redefine.c:138: key[1] = '\0';
 	ld	l,-2 (ix)
@@ -587,8 +587,8 @@ _h_draw_redefine:
 	ld	a, (#_redefine_loc + 0)
 	add	a, #0x2b
 	ld	d, a
-	ld	c,-6 (ix)
-	ld	b,-5 (ix)
+	ld	c,-4 (ix)
+	ld	b,-3 (ix)
 	ld	h, -12 (ix)
 	ld	l, -9 (ix)
 	push	hl

@@ -48,7 +48,7 @@ void g_stop(void);
 static void g_load_level(void);
 static bool g_play_level(void);
 static void g_reset_enemies(void);
-static bool g_move_player(const dir_t new_dir, bool* is_rot);
+static bool g_move_player(const dir_t new_dir, bool *is_rot);
 static bool g_move_enemies(void);
 static bool g_move_bolts(void);
 static bool g_eat_pod(void);
@@ -56,9 +56,9 @@ static void g_stage_clear(void);
 static void g_pause(void);
 static bool g_check_collision(const dir_t enemy);
 static bool g_check_launch_bolts(void);
-static bool g_check_input_movement(bool *moved, bool *rotated, bool* eaten);
-static bool g_check_input_meta(bool* pause, bool* quit, bool *skip,
-	bool *victory);
+static bool g_check_input_movement(bool *moved, bool *rotated, bool *eaten);
+static bool g_check_input_meta(bool *pause, bool *quit, bool *skip,
+                               bool *victory);
 static void g_draw_HUD(void);
 static void g_draw_stage_clear(void);
 static void g_draw_pause(void);
@@ -69,3 +69,4 @@ static void g_interrupt(void);
 static void g_reset_timers(void);
 static bool g_check_death(void);
 static void g_explode_player(void);
+static bool g_bolts_need_redraw(void);

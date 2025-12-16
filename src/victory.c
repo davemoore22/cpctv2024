@@ -94,8 +94,6 @@ bool c_can_continue(void) {
 		if (cpct_isKeyPressed(Key_N))
 			return false;
 	}
-
-	return false;
 }
 
 /* Stop the Victory Screen  */

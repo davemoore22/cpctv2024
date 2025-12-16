@@ -1125,20 +1125,20 @@ _u_quicksort:
 	ld	-29 (ix), #0x00
 	ld	a, 6 (ix)
 	add	a, #0xff
-	ld	-1 (ix), a
+	ld	-4 (ix), a
 ;src/lib/utilities.c:342: while (arr[i].score < pivot)
 	ld	hl, #0x0000
 	add	hl, sp
-	ld	-8 (ix), l
-	ld	-7 (ix), h
-	ld	a, -8 (ix)
-	ld	-21 (ix), a
-	ld	a, -7 (ix)
-	ld	-20 (ix), a
-	ld	a, -8 (ix)
-	ld	-24 (ix), a
-	ld	a, -7 (ix)
-	ld	-23 (ix), a
+	ld	-3 (ix), l
+	ld	-2 (ix), h
+	ld	a, -3 (ix)
+	ld	-16 (ix), a
+	ld	a, -2 (ix)
+	ld	-15 (ix), a
+	ld	a, -3 (ix)
+	ld	-14 (ix), a
+	ld	a, -2 (ix)
+	ld	-13 (ix), a
 00103$:
 	ld	c,-29 (ix)
 	ld	b,#0x00
@@ -1152,18 +1152,18 @@ _u_quicksort:
 	ld	b, h
 	ld	a, 4 (ix)
 	add	a, c
-	ld	-3 (ix), a
+	ld	-12 (ix), a
 	ld	a, 5 (ix)
 	adc	a, b
-	ld	-2 (ix), a
-	ld	a, -3 (ix)
+	ld	-11 (ix), a
+	ld	a, -12 (ix)
 	add	a, #0x04
-	ld	-14 (ix), a
-	ld	a, -2 (ix)
+	ld	-8 (ix), a
+	ld	a, -11 (ix)
 	adc	a, #0x00
-	ld	-13 (ix), a
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	-7 (ix), a
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
@@ -1174,7 +1174,7 @@ _u_quicksort:
 ;src/lib/utilities.c:343: i++;
 	ld	a, -29 (ix)
 	inc	a
-	ld	-22 (ix), a
+	ld	-9 (ix), a
 ;src/lib/utilities.c:342: while (arr[i].score < pivot)
 	ld	a, c
 	sub	a, -28 (ix)
@@ -1186,15 +1186,15 @@ _u_quicksort:
 	sbc	a, -25 (ix)
 	jr	NC,00120$
 ;src/lib/utilities.c:343: i++;
-	ld	a, -22 (ix)
+	ld	a, -9 (ix)
 	ld	-29 (ix), a
 	jr	00103$
 ;src/lib/utilities.c:344: while (arr[j].score > pivot)
 00120$:
-	ld	a, -1 (ix)
-	ld	-6 (ix), a
+	ld	a, -4 (ix)
+	ld	-10 (ix), a
 00106$:
-	ld	c,-6 (ix)
+	ld	c,-10 (ix)
 	ld	b,#0x00
 	ld	l, c
 	ld	h, b
@@ -1206,55 +1206,55 @@ _u_quicksort:
 	ld	b, h
 	ld	a, 4 (ix)
 	add	a, c
-	ld	-5 (ix), a
+	ld	-6 (ix), a
 	ld	a, 5 (ix)
 	adc	a, b
-	ld	-4 (ix), a
-	ld	a, -5 (ix)
+	ld	-5 (ix), a
+	ld	a, -6 (ix)
 	add	a, #0x04
-	ld	-16 (ix), a
-	ld	a, -4 (ix)
+	ld	-24 (ix), a
+	ld	a, -5 (ix)
 	adc	a, #0x00
-	ld	-15 (ix), a
-	ld	e,-16 (ix)
-	ld	d,-15 (ix)
-	ld	hl, #0x001a
+	ld	-23 (ix), a
+	ld	e,-24 (ix)
+	ld	d,-23 (ix)
+	ld	hl, #0x0010
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
 ;src/lib/utilities.c:345: j--;
-	ld	a, -6 (ix)
+	ld	a, -10 (ix)
 	add	a, #0xff
-	ld	-17 (ix), a
+	ld	-1 (ix), a
 ;src/lib/utilities.c:344: while (arr[j].score > pivot)
 	ld	a, -28 (ix)
-	sub	a, -12 (ix)
+	sub	a, -22 (ix)
 	ld	a, -27 (ix)
-	sbc	a, -11 (ix)
+	sbc	a, -21 (ix)
 	ld	a, -26 (ix)
-	sbc	a, -10 (ix)
+	sbc	a, -20 (ix)
 	ld	a, -25 (ix)
-	sbc	a, -9 (ix)
+	sbc	a, -19 (ix)
 	jr	NC,00108$
 ;src/lib/utilities.c:345: j--;
-	ld	a, -17 (ix)
-	ld	-6 (ix), a
+	ld	a, -1 (ix)
+	ld	-10 (ix), a
 	jr	00106$
 00108$:
 ;src/lib/utilities.c:347: if (i >= j)
 	ld	a, -29 (ix)
-	sub	a, -6 (ix)
+	sub	a, -10 (ix)
 	jp	NC, 00111$
 ;src/lib/utilities.c:350: temp.score = arr[i].score;
-	ld	a, -8 (ix)
+	ld	a, -3 (ix)
 	add	a, #0x04
-	ld	-12 (ix), a
-	ld	a, -7 (ix)
+	ld	-22 (ix), a
+	ld	a, -2 (ix)
 	adc	a, #0x00
-	ld	-11 (ix), a
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	-21 (ix), a
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
@@ -1262,8 +1262,8 @@ _u_quicksort:
 	ld	e, (hl)
 	inc	hl
 	ld	d, (hl)
-	ld	l,-12 (ix)
-	ld	h,-11 (ix)
+	ld	l,-22 (ix)
+	ld	h,-21 (ix)
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
@@ -1272,33 +1272,33 @@ _u_quicksort:
 	inc	hl
 	ld	(hl), d
 ;src/lib/utilities.c:351: temp.width = arr[i].width;
-	ld	a, -8 (ix)
+	ld	a, -3 (ix)
 	add	a, #0x08
-	ld	-19 (ix), a
-	ld	a, -7 (ix)
-	adc	a, #0x00
 	ld	-18 (ix), a
+	ld	a, -2 (ix)
+	adc	a, #0x00
+	ld	-17 (ix), a
 	ld	iy, #0x0008
-	ld	e,-3 (ix)
-	ld	d,-2 (ix)
+	ld	e,-12 (ix)
+	ld	d,-11 (ix)
 	add	iy, de
 	ld	c, 0 (iy)
-	ld	l,-19 (ix)
-	ld	h,-18 (ix)
+	ld	l,-18 (ix)
+	ld	h,-17 (ix)
 	ld	(hl), c
 ;src/lib/utilities.c:352: strcpy(temp.initials, arr[i].initials);
-	ld	e,-21 (ix)
-	ld	d,-20 (ix)
-	ld	l,-3 (ix)
-	ld	h,-2 (ix)
+	ld	e,-16 (ix)
+	ld	d,-15 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	xor	a, a
 00141$:
 	cp	a, (hl)
 	ldi
 	jr	NZ, 00141$
 ;src/lib/utilities.c:353: arr[i].score = arr[j].score;
-	ld	l,-16 (ix)
-	ld	h,-15 (ix)
+	ld	l,-24 (ix)
+	ld	h,-23 (ix)
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
@@ -1306,8 +1306,8 @@ _u_quicksort:
 	ld	e, (hl)
 	inc	hl
 	ld	d, (hl)
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
@@ -1316,59 +1316,59 @@ _u_quicksort:
 	inc	hl
 	ld	(hl), d
 ;src/lib/utilities.c:354: arr[i].width = arr[j].width;
-	ld	a, -5 (ix)
+	ld	a, -6 (ix)
 	add	a, #0x08
 	ld	c, a
-	ld	a, -4 (ix)
+	ld	a, -5 (ix)
 	adc	a, #0x00
 	ld	b, a
 	ld	a, (bc)
 	ld	0 (iy), a
 ;src/lib/utilities.c:355: strcpy(arr[i].initials, arr[j].initials);
-	ld	e,-3 (ix)
-	ld	d,-2 (ix)
-	ld	l,-5 (ix)
-	ld	h,-4 (ix)
+	ld	e,-12 (ix)
+	ld	d,-11 (ix)
+	ld	l,-6 (ix)
+	ld	h,-5 (ix)
 	push	bc
 	xor	a, a
 00142$:
 	cp	a, (hl)
 	ldi
 	jr	NZ, 00142$
-	ld	e,-12 (ix)
-	ld	d,-11 (ix)
-	ld	hl, #0x001c
+	ld	e,-22 (ix)
+	ld	d,-21 (ix)
+	ld	hl, #0x0012
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
-	ld	e,-16 (ix)
-	ld	d,-15 (ix)
-	ld	hl, #0x001c
+	ld	e,-24 (ix)
+	ld	d,-23 (ix)
+	ld	hl, #0x0012
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
 	pop	bc
 ;src/lib/utilities.c:357: arr[j].width = temp.width;
-	ld	l,-19 (ix)
-	ld	h,-18 (ix)
+	ld	l,-18 (ix)
+	ld	h,-17 (ix)
 	ld	a, (hl)
 	ld	(bc), a
 ;src/lib/utilities.c:358: strcpy(arr[j].initials, temp.initials);
-	ld	e,-5 (ix)
-	ld	d,-4 (ix)
-	ld	l,-24 (ix)
-	ld	h,-23 (ix)
+	ld	e,-6 (ix)
+	ld	d,-5 (ix)
+	ld	l,-14 (ix)
+	ld	h,-13 (ix)
 	xor	a, a
 00143$:
 	cp	a, (hl)
 	ldi
 	jr	NZ, 00143$
 ;src/lib/utilities.c:340: for (i = 0, j = len - 1;; i++, j--) {
-	ld	a, -22 (ix)
+	ld	a, -9 (ix)
 	ld	-29 (ix), a
-	ld	a, -17 (ix)
-	ld	-1 (ix), a
+	ld	a, -1 (ix)
+	ld	-4 (ix), a
 	jp	00103$
 00111$:
 ;src/lib/utilities.c:361: u_quicksort(arr, i);
@@ -1387,8 +1387,8 @@ _u_quicksort:
 	ld	b, a
 	push	bc
 	inc	sp
-	ld	l,-3 (ix)
-	ld	h,-2 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	push	hl
 	call	_u_quicksort
 	pop	af

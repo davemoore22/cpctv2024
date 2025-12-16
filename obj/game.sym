@@ -35,8 +35,9 @@ Symbol Table
     _cpct_setPALColour                                             **** GX
   2 _g_bolt_count                                                  0002 GR
   1 _g_bolts                                                       0021 GR
-  0 _g_check_collision                                             0B22 R
-  0 _g_check_death                                                 0ACF R
+  0 _g_bolts_need_redraw                                           1A22 R
+  0 _g_check_collision                                             0B21 R
+  0 _g_check_death                                                 0ACE R
   0 _g_check_input_meta                                            0622 R
   0 _g_check_input_movement                                        06B7 R
   0 _g_check_launch_bolts                                          07BB R
@@ -47,39 +48,39 @@ Symbol Table
   1 _g_current_round                                               0204 GR
   1 _g_current_score                                               027C GR
   0 _g_draw_HUD                                                    0306 R
-  0 _g_draw_pause                                                  15A0 R
+  0 _g_draw_pause                                                  173E R
   0 _g_draw_score                                                  0552 R
-  0 _g_draw_stage_clear                                            15E4 R
-  0 _g_eat_pod                                                     1509 R
+  0 _g_draw_stage_clear                                            1782 R
+  0 _g_eat_pod                                                     16A7 R
   1 _g_enemies                                                     0001 GR
-  0 _g_explode_player                                              181B R
-  0 _g_fire_bolt                                                   13A1 R
+  0 _g_explode_player                                              19B9 R
+  0 _g_fire_bolt                                                   151D R
   2 _g_frame_c                                                     0001 GR
     _g_game_grids                                                  **** GX
   1 _g_hiscores                                                    0210 GR
-  2 _g_int_idx                                                     0000 GR
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 2.
 Hexadecimal [16-Bits]
 
 Symbol Table
 
-  0 _g_interrupt                                                   1542 R
+  2 _g_int_idx                                                     0000 GR
+  0 _g_interrupt                                                   16E0 R
   1 _g_level                                                       0059 GR
   1 _g_lives_left                                                  0205 GR
   0 _g_load_level                                                  024E R
-  0 _g_move_bolts                                                  117C R
-  0 _g_move_enemies                                                0F05 R
-  0 _g_move_player                                                 0BC6 R
+  0 _g_move_bolts                                                  117B R
+  0 _g_move_enemies                                                0F04 R
+  0 _g_move_player                                                 0BC5 R
   1 _g_music_sfx                                                   0000 GR
-  0 _g_pause                                                       0BB7 R
+  0 _g_pause                                                       0BB6 R
   0 _g_play_level                                                  07F7 R
   1 _g_player                                                      0206 GR
   1 _g_pods_left                                                   0202 GR
-  0 _g_reset_enemies                                               0C82 R
+  0 _g_reset_enemies                                               0C81 R
   0 _g_reset_player                                                05DF R
-  0 _g_reset_timers                                                1595 R
+  0 _g_reset_timers                                                1733 R
   0 _g_setup                                                       0000 GR
-  0 _g_stage_clear                                                 0B7B R
+  0 _g_stage_clear                                                 0B7A R
   0 _g_start                                                       0133 GR
   0 _g_stop                                                        023A GR
     _g_strings                                                     **** GX
@@ -117,20 +118,22 @@ Symbol Table
     _v_print                                                       **** GX
     _v_print_c                                                     **** GX
     _v_print_n                                                     **** GX
-    _v_reset_pal                                                   **** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 3.
 Hexadecimal [16-Bits]
 
 Symbol Table
 
+    _v_reset_pal                                                   **** GX
+    _v_scrub_grid_edges_slice                                      **** GX
     _v_wipe_scr                                                    **** GX
+
 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 4.
 Hexadecimal [16-Bits]
 
 Area Table
 
-   0 _CODE                                      size 1884   flags    0
+   0 _CODE                                      size 1A5D   flags    0
    1 _DATA                                      size  286   flags    0
    2 _INITIALIZED                               size    3   flags    0
    3 _DABS                                      size    0   flags    8

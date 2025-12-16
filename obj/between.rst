@@ -69,15 +69,15 @@
                              69 ;src/between.c:31: bool kp = false;
    004D DD 36 F7 00   [19]   70 	ld	-9 (ix), #0x00
                              71 ;src/between.c:33: v_clr_scr();
-   0051 CD F2 30      [17]   72 	call	_v_clr_scr
+   0051 CD CB 32      [17]   72 	call	_v_clr_scr
                              73 ;src/between.c:34: v_reset_pal();
-   0054 CD 2D 32      [17]   74 	call	_v_reset_pal
+   0054 CD 06 34      [17]   74 	call	_v_reset_pal
                              75 ;src/between.c:38: v_blk_scr();
-   0057 CD 72 30      [17]   76 	call	_v_blk_scr
+   0057 CD 4B 32      [17]   76 	call	_v_blk_scr
                              77 ;src/between.c:39: v_clr_scr();
-   005A CD F2 30      [17]   78 	call	_v_clr_scr
+   005A CD CB 32      [17]   78 	call	_v_clr_scr
                              79 ;src/between.c:42: g_clock_on = false;
-   005D 21 58 9E      [10]   80 	ld	hl,#_g_clock_on + 0
+   005D 21 84 A0      [10]   80 	ld	hl,#_g_clock_on + 0
    0060 36 00         [10]   81 	ld	(hl), #0x00
                              82 ;src/between.c:44: if (type == SCR_GET_READY) {
    0062 DD 7E 04      [19]   83 	ld	a, 4 (ix)
@@ -94,13 +94,13 @@
    0073 57            [ 4]   94 	ld	d, a
    0074 21 FD 01      [10]   95 	ld	hl, #_pg_loc + 0
    0077 5E            [ 7]   96 	ld	e, (hl)
-   0078 ED 4B B3 67   [20]   97 	ld	bc, (#_g_strings + 140)
+   0078 ED 4B DE 69   [20]   97 	ld	bc, (#_g_strings + 140)
    007C 3E 01         [ 7]   98 	ld	a, #0x01
    007E F5            [11]   99 	push	af
    007F 33            [ 6]  100 	inc	sp
    0080 D5            [11]  101 	push	de
    0081 C5            [11]  102 	push	bc
-   0082 CD 8F 31      [17]  103 	call	_v_print
+   0082 CD 68 33      [17]  103 	call	_v_print
    0085 F1            [10]  104 	pop	af
    0086 F1            [10]  105 	pop	af
    0087 33            [ 6]  106 	inc	sp
@@ -114,13 +114,13 @@
    0090 3A FD 01      [13]  114 	ld	a, (#_pg_loc + 0)
    0093 C6 12         [ 7]  115 	add	a, #0x12
    0095 5F            [ 4]  116 	ld	e, a
-   0096 ED 4B B5 67   [20]  117 	ld	bc, (#_g_strings + 142)
+   0096 ED 4B E0 69   [20]  117 	ld	bc, (#_g_strings + 142)
    009A 3E 01         [ 7]  118 	ld	a, #0x01
    009C F5            [11]  119 	push	af
    009D 33            [ 6]  120 	inc	sp
    009E D5            [11]  121 	push	de
    009F C5            [11]  122 	push	bc
-   00A0 CD 8F 31      [17]  123 	call	_v_print
+   00A0 CD 68 33      [17]  123 	call	_v_print
    00A3 F1            [10]  124 	pop	af
    00A4 F1            [10]  125 	pop	af
    00A5 33            [ 6]  126 	inc	sp
@@ -134,7 +134,7 @@
    00AE 3A FD 01      [13]  134 	ld	a, (#_pg_loc + 0)
    00B1 C6 0C         [ 7]  135 	add	a, #0x0c
    00B3 47            [ 4]  136 	ld	b, a
-   00B4 3A C2 9D      [13]  137 	ld	a,(#_g_current_round + 0)
+   00B4 3A EE 9F      [13]  137 	ld	a,(#_g_current_round + 0)
    00B7 DD 77 F8      [19]  138 	ld	-8 (ix), a
    00BA DD 36 F9 00   [19]  139 	ld	-7 (ix), #0x00
    00BE DD 36 FA 00   [19]  140 	ld	-6 (ix), #0x00
@@ -160,7 +160,7 @@
    00F1 DD 66 F9      [19]  160 	ld	h, -7 (ix)
    00F4 DD 6E F8      [19]  161 	ld	l, -8 (ix)
    00F7 E5            [11]  162 	push	hl
-   00F8 CD 35 31      [17]  163 	call	_v_print_n
+   00F8 CD 0E 33      [17]  163 	call	_v_print_n
    00FB 21 0B 00      [10]  164 	ld	hl, #11
    00FE 39            [11]  165 	add	hl, sp
    00FF F9            [ 6]  166 	ld	sp, hl
@@ -174,7 +174,7 @@
    0108 3A FD 01      [13]  174 	ld	a, (#_pg_loc + 0)
    010B C6 1D         [ 7]  175 	add	a, #0x1d
    010D 47            [ 4]  176 	ld	b, a
-   010E 3A C1 9D      [13]  177 	ld	a,(#_g_current_level + 0)
+   010E 3A ED 9F      [13]  177 	ld	a,(#_g_current_level + 0)
    0111 DD 77 F8      [19]  178 	ld	-8 (ix), a
    0114 DD 36 F9 00   [19]  179 	ld	-7 (ix), #0x00
    0118 DD 36 FA 00   [19]  180 	ld	-6 (ix), #0x00
@@ -200,7 +200,7 @@
    014B DD 66 F9      [19]  200 	ld	h, -7 (ix)
    014E DD 6E F8      [19]  201 	ld	l, -8 (ix)
    0151 E5            [11]  202 	push	hl
-   0152 CD 35 31      [17]  203 	call	_v_print_n
+   0152 CD 0E 33      [17]  203 	call	_v_print_n
    0155 21 0B 00      [10]  204 	ld	hl, #11
    0158 39            [11]  205 	add	hl, sp
    0159 F9            [ 6]  206 	ld	sp, hl
@@ -211,14 +211,14 @@
    015F 81            [ 4]  211 	add	a, c
    0160 87            [ 4]  212 	add	a, a
    0161 57            [ 4]  213 	ld	d, a
-   0162 ED 4B B7 67   [20]  214 	ld	bc, (#_g_strings + 144)
+   0162 ED 4B E2 69   [20]  214 	ld	bc, (#_g_strings + 144)
    0166 AF            [ 4]  215 	xor	a, a
    0167 F5            [11]  216 	push	af
    0168 33            [ 6]  217 	inc	sp
    0169 D5            [11]  218 	push	de
    016A 33            [ 6]  219 	inc	sp
    016B C5            [11]  220 	push	bc
-   016C CD 03 31      [17]  221 	call	_v_print_c
+   016C CD DC 32      [17]  221 	call	_v_print_c
    016F F1            [10]  222 	pop	af
    0170 F1            [10]  223 	pop	af
    0171 18 38         [12]  224 	jr	00105$
@@ -236,14 +236,14 @@
    0181 81            [ 4]  236 	add	a, c
    0182 87            [ 4]  237 	add	a, a
    0183 57            [ 4]  238 	ld	d, a
-   0184 ED 4B BD 67   [20]  239 	ld	bc, (#_g_strings + 150)
+   0184 ED 4B E8 69   [20]  239 	ld	bc, (#_g_strings + 150)
    0188 3E 01         [ 7]  240 	ld	a, #0x01
    018A F5            [11]  241 	push	af
    018B 33            [ 6]  242 	inc	sp
    018C D5            [11]  243 	push	de
    018D 33            [ 6]  244 	inc	sp
    018E C5            [11]  245 	push	bc
-   018F CD 03 31      [17]  246 	call	_v_print_c
+   018F CD DC 32      [17]  246 	call	_v_print_c
    0192 F1            [10]  247 	pop	af
    0193 F1            [10]  248 	pop	af
                             249 ;src/between.c:65: v_print_c(g_strings[73], gr_loc.y * LINE_P_H, FONT_RED);
@@ -253,27 +253,27 @@
    0199 81            [ 4]  253 	add	a, c
    019A 87            [ 4]  254 	add	a, a
    019B 57            [ 4]  255 	ld	d, a
-   019C ED 4B B9 67   [20]  256 	ld	bc, (#_g_strings + 146)
+   019C ED 4B E4 69   [20]  256 	ld	bc, (#_g_strings + 146)
    01A0 AF            [ 4]  257 	xor	a, a
    01A1 F5            [11]  258 	push	af
    01A2 33            [ 6]  259 	inc	sp
    01A3 D5            [11]  260 	push	de
    01A4 33            [ 6]  261 	inc	sp
    01A5 C5            [11]  262 	push	bc
-   01A6 CD 03 31      [17]  263 	call	_v_print_c
+   01A6 CD DC 32      [17]  263 	call	_v_print_c
    01A9 F1            [10]  264 	pop	af
    01AA F1            [10]  265 	pop	af
    01AB                     266 00105$:
                             267 ;src/between.c:69: v_reset_pal();
-   01AB CD 2D 32      [17]  268 	call	_v_reset_pal
+   01AB CD 06 34      [17]  268 	call	_v_reset_pal
                             269 ;src/between.c:71: g_clock_on = false;
-   01AE 21 58 9E      [10]  270 	ld	hl,#_g_clock_on + 0
+   01AE 21 84 A0      [10]  270 	ld	hl,#_g_clock_on + 0
    01B1 36 00         [10]  271 	ld	(hl), #0x00
                             272 ;src/between.c:72: u_reset_clock();
-   01B3 CD 9E 2D      [17]  273 	call	_u_reset_clock
+   01B3 CD 77 2F      [17]  273 	call	_u_reset_clock
                             274 ;src/between.c:73: cpct_setInterruptHandler(u_clock_interrupt);
-   01B6 21 54 2D      [10]  275 	ld	hl, #_u_clock_interrupt
-   01B9 CD 55 90      [17]  276 	call	_cpct_setInterruptHandler
+   01B6 21 2D 2F      [10]  275 	ld	hl, #_u_clock_interrupt
+   01B9 CD 81 92      [17]  276 	call	_cpct_setInterruptHandler
                             277 ;src/between.c:76: duration = type == SCR_GET_READY ? 5 : 10;
    01BC DD 7E 04      [19]  278 	ld	a, 4 (ix)
    01BF B7            [ 4]  279 	or	a, a
@@ -285,20 +285,20 @@
    01C8                     285 00113$:
    01C8 06 00         [ 7]  286 	ld	b, #0x00
                             287 ;src/between.c:77: g_clock_on = true;
-   01CA 21 58 9E      [10]  288 	ld	hl,#_g_clock_on + 0
+   01CA 21 84 A0      [10]  288 	ld	hl,#_g_clock_on + 0
    01CD 36 01         [10]  289 	ld	(hl), #0x01
                             290 ;src/between.c:80: while ((!kp) && (g_clock.s < duration)) {
    01CF                     291 00107$:
    01CF DD CB F7 46   [20]  292 	bit	0, -9 (ix)
    01D3 20 18         [12]  293 	jr	NZ,00109$
-   01D5 2A 69 A0      [16]  294 	ld	hl, (#(_g_clock + 0x0002) + 0)
+   01D5 2A 95 A2      [16]  294 	ld	hl, (#(_g_clock + 0x0002) + 0)
    01D8 BF            [ 4]  295 	cp	a, a
    01D9 ED 42         [15]  296 	sbc	hl, bc
    01DB 30 10         [12]  297 	jr	NC,00109$
                             298 ;src/between.c:83: cpct_scanKeyboard();
    01DD C5            [11]  299 	push	bc
-   01DE CD 00 90      [17]  300 	call	_cpct_scanKeyboard
-   01E1 CD 34 8E      [17]  301 	call	_cpct_isAnyKeyPressed
+   01DE CD 2C 92      [17]  300 	call	_cpct_scanKeyboard
+   01E1 CD 60 90      [17]  301 	call	_cpct_isAnyKeyPressed
    01E4 C1            [10]  302 	pop	bc
    01E5 AF            [ 4]  303 	xor	a, a
    01E6 BD            [ 4]  304 	cp	a, l
@@ -307,12 +307,12 @@
    01EB 18 E2         [12]  307 	jr	00107$
    01ED                     308 00109$:
                             309 ;src/between.c:88: g_clock_on = false;
-   01ED 21 58 9E      [10]  310 	ld	hl,#_g_clock_on + 0
+   01ED 21 84 A0      [10]  310 	ld	hl,#_g_clock_on + 0
    01F0 36 00         [10]  311 	ld	(hl), #0x00
                             312 ;src/between.c:89: cpct_removeInterruptHandler();
-   01F2 CD 59 8A      [17]  313 	call	_cpct_removeInterruptHandler
+   01F2 CD 85 8C      [17]  313 	call	_cpct_removeInterruptHandler
                             314 ;src/between.c:90: u_reset_clock();
-   01F5 CD 9E 2D      [17]  315 	call	_u_reset_clock
+   01F5 CD 77 2F      [17]  315 	call	_u_reset_clock
    01F8 DD F9         [10]  316 	ld	sp, ix
    01FA DD E1         [14]  317 	pop	ix
    01FC C9            [10]  318 	ret
@@ -337,7 +337,7 @@
    0205 3E 01         [ 7]  337 	ld	a, #0x01
    0207 F5            [11]  338 	push	af
    0208 33            [ 6]  339 	inc	sp
-   0209 CD 9B 30      [17]  340 	call	_v_wipe_scr
+   0209 CD 74 32      [17]  340 	call	_v_wipe_scr
    020C 33            [ 6]  341 	inc	sp
    020D C9            [10]  342 	ret
                             343 ;src/between.c:100: static void b_draw_transition(void) {
@@ -346,11 +346,11 @@
                             346 ; ---------------------------------
    020E                     347 _b_draw_transition:
                             348 ;src/between.c:103: cpct_zx7b_decrunch_s(VIDEO_MEM_END, img_transition_end);
-   020E 21 B4 51      [10]  349 	ld	hl, #(_img_transition + 0x0263)
+   020E 21 DF 53      [10]  349 	ld	hl, #(_img_transition + 0x0263)
    0211 E5            [11]  350 	push	hl
    0212 21 FF FF      [10]  351 	ld	hl, #0xffff
    0215 E5            [11]  352 	push	hl
-   0216 CD BF 8E      [17]  353 	call	_cpct_zx7b_decrunch_s
+   0216 CD EB 90      [17]  353 	call	_cpct_zx7b_decrunch_s
    0219 C9            [10]  354 	ret
                             355 	.area _CODE
                             356 	.area _INITIALIZER

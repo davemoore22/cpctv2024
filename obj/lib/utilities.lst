@@ -1125,20 +1125,20 @@
    0554 DD 36 E3 00   [19] 1125 	ld	-29 (ix), #0x00
    0558 DD 7E 06      [19] 1126 	ld	a, 6 (ix)
    055B C6 FF         [ 7] 1127 	add	a, #0xff
-   055D DD 77 FF      [19] 1128 	ld	-1 (ix), a
+   055D DD 77 FC      [19] 1128 	ld	-4 (ix), a
                            1129 ;src/lib/utilities.c:342: while (arr[i].score < pivot)
    0560 21 00 00      [10] 1130 	ld	hl, #0x0000
    0563 39            [11] 1131 	add	hl, sp
-   0564 DD 75 F8      [19] 1132 	ld	-8 (ix), l
-   0567 DD 74 F9      [19] 1133 	ld	-7 (ix), h
-   056A DD 7E F8      [19] 1134 	ld	a, -8 (ix)
-   056D DD 77 EB      [19] 1135 	ld	-21 (ix), a
-   0570 DD 7E F9      [19] 1136 	ld	a, -7 (ix)
-   0573 DD 77 EC      [19] 1137 	ld	-20 (ix), a
-   0576 DD 7E F8      [19] 1138 	ld	a, -8 (ix)
-   0579 DD 77 E8      [19] 1139 	ld	-24 (ix), a
-   057C DD 7E F9      [19] 1140 	ld	a, -7 (ix)
-   057F DD 77 E9      [19] 1141 	ld	-23 (ix), a
+   0564 DD 75 FD      [19] 1132 	ld	-3 (ix), l
+   0567 DD 74 FE      [19] 1133 	ld	-2 (ix), h
+   056A DD 7E FD      [19] 1134 	ld	a, -3 (ix)
+   056D DD 77 F0      [19] 1135 	ld	-16 (ix), a
+   0570 DD 7E FE      [19] 1136 	ld	a, -2 (ix)
+   0573 DD 77 F1      [19] 1137 	ld	-15 (ix), a
+   0576 DD 7E FD      [19] 1138 	ld	a, -3 (ix)
+   0579 DD 77 F2      [19] 1139 	ld	-14 (ix), a
+   057C DD 7E FE      [19] 1140 	ld	a, -2 (ix)
+   057F DD 77 F3      [19] 1141 	ld	-13 (ix), a
    0582                    1142 00103$:
    0582 DD 4E E3      [19] 1143 	ld	c,-29 (ix)
    0585 06 00         [ 7] 1144 	ld	b,#0x00
@@ -1152,18 +1152,18 @@
    058E 44            [ 4] 1152 	ld	b, h
    058F DD 7E 04      [19] 1153 	ld	a, 4 (ix)
    0592 81            [ 4] 1154 	add	a, c
-   0593 DD 77 FD      [19] 1155 	ld	-3 (ix), a
+   0593 DD 77 F4      [19] 1155 	ld	-12 (ix), a
    0596 DD 7E 05      [19] 1156 	ld	a, 5 (ix)
    0599 88            [ 4] 1157 	adc	a, b
-   059A DD 77 FE      [19] 1158 	ld	-2 (ix), a
-   059D DD 7E FD      [19] 1159 	ld	a, -3 (ix)
+   059A DD 77 F5      [19] 1158 	ld	-11 (ix), a
+   059D DD 7E F4      [19] 1159 	ld	a, -12 (ix)
    05A0 C6 04         [ 7] 1160 	add	a, #0x04
-   05A2 DD 77 F2      [19] 1161 	ld	-14 (ix), a
-   05A5 DD 7E FE      [19] 1162 	ld	a, -2 (ix)
+   05A2 DD 77 F8      [19] 1161 	ld	-8 (ix), a
+   05A5 DD 7E F5      [19] 1162 	ld	a, -11 (ix)
    05A8 CE 00         [ 7] 1163 	adc	a, #0x00
-   05AA DD 77 F3      [19] 1164 	ld	-13 (ix), a
-   05AD DD 6E F2      [19] 1165 	ld	l,-14 (ix)
-   05B0 DD 66 F3      [19] 1166 	ld	h,-13 (ix)
+   05AA DD 77 F9      [19] 1164 	ld	-7 (ix), a
+   05AD DD 6E F8      [19] 1165 	ld	l,-8 (ix)
+   05B0 DD 66 F9      [19] 1166 	ld	h,-7 (ix)
    05B3 4E            [ 7] 1167 	ld	c, (hl)
    05B4 23            [ 6] 1168 	inc	hl
    05B5 46            [ 7] 1169 	ld	b, (hl)
@@ -1174,7 +1174,7 @@
                            1174 ;src/lib/utilities.c:343: i++;
    05BA DD 7E E3      [19] 1175 	ld	a, -29 (ix)
    05BD 3C            [ 4] 1176 	inc	a
-   05BE DD 77 EA      [19] 1177 	ld	-22 (ix), a
+   05BE DD 77 F7      [19] 1177 	ld	-9 (ix), a
                            1178 ;src/lib/utilities.c:342: while (arr[i].score < pivot)
    05C1 79            [ 4] 1179 	ld	a, c
    05C2 DD 96 E4      [19] 1180 	sub	a, -28 (ix)
@@ -1186,15 +1186,15 @@
    05CE DD 9E E7      [19] 1186 	sbc	a, -25 (ix)
    05D1 30 08         [12] 1187 	jr	NC,00120$
                            1188 ;src/lib/utilities.c:343: i++;
-   05D3 DD 7E EA      [19] 1189 	ld	a, -22 (ix)
+   05D3 DD 7E F7      [19] 1189 	ld	a, -9 (ix)
    05D6 DD 77 E3      [19] 1190 	ld	-29 (ix), a
    05D9 18 A7         [12] 1191 	jr	00103$
                            1192 ;src/lib/utilities.c:344: while (arr[j].score > pivot)
    05DB                    1193 00120$:
-   05DB DD 7E FF      [19] 1194 	ld	a, -1 (ix)
-   05DE DD 77 FA      [19] 1195 	ld	-6 (ix), a
+   05DB DD 7E FC      [19] 1194 	ld	a, -4 (ix)
+   05DE DD 77 F6      [19] 1195 	ld	-10 (ix), a
    05E1                    1196 00106$:
-   05E1 DD 4E FA      [19] 1197 	ld	c,-6 (ix)
+   05E1 DD 4E F6      [19] 1197 	ld	c,-10 (ix)
    05E4 06 00         [ 7] 1198 	ld	b,#0x00
    05E6 69            [ 4] 1199 	ld	l, c
    05E7 60            [ 4] 1200 	ld	h, b
@@ -1206,55 +1206,55 @@
    05ED 44            [ 4] 1206 	ld	b, h
    05EE DD 7E 04      [19] 1207 	ld	a, 4 (ix)
    05F1 81            [ 4] 1208 	add	a, c
-   05F2 DD 77 FB      [19] 1209 	ld	-5 (ix), a
+   05F2 DD 77 FA      [19] 1209 	ld	-6 (ix), a
    05F5 DD 7E 05      [19] 1210 	ld	a, 5 (ix)
    05F8 88            [ 4] 1211 	adc	a, b
-   05F9 DD 77 FC      [19] 1212 	ld	-4 (ix), a
-   05FC DD 7E FB      [19] 1213 	ld	a, -5 (ix)
+   05F9 DD 77 FB      [19] 1212 	ld	-5 (ix), a
+   05FC DD 7E FA      [19] 1213 	ld	a, -6 (ix)
    05FF C6 04         [ 7] 1214 	add	a, #0x04
-   0601 DD 77 F0      [19] 1215 	ld	-16 (ix), a
-   0604 DD 7E FC      [19] 1216 	ld	a, -4 (ix)
+   0601 DD 77 E8      [19] 1215 	ld	-24 (ix), a
+   0604 DD 7E FB      [19] 1216 	ld	a, -5 (ix)
    0607 CE 00         [ 7] 1217 	adc	a, #0x00
-   0609 DD 77 F1      [19] 1218 	ld	-15 (ix), a
-   060C DD 5E F0      [19] 1219 	ld	e,-16 (ix)
-   060F DD 56 F1      [19] 1220 	ld	d,-15 (ix)
-   0612 21 1A 00      [10] 1221 	ld	hl, #0x001a
+   0609 DD 77 E9      [19] 1218 	ld	-23 (ix), a
+   060C DD 5E E8      [19] 1219 	ld	e,-24 (ix)
+   060F DD 56 E9      [19] 1220 	ld	d,-23 (ix)
+   0612 21 10 00      [10] 1221 	ld	hl, #0x0010
    0615 39            [11] 1222 	add	hl, sp
    0616 EB            [ 4] 1223 	ex	de, hl
    0617 01 04 00      [10] 1224 	ld	bc, #0x0004
    061A ED B0         [21] 1225 	ldir
                            1226 ;src/lib/utilities.c:345: j--;
-   061C DD 7E FA      [19] 1227 	ld	a, -6 (ix)
+   061C DD 7E F6      [19] 1227 	ld	a, -10 (ix)
    061F C6 FF         [ 7] 1228 	add	a, #0xff
-   0621 DD 77 EF      [19] 1229 	ld	-17 (ix), a
+   0621 DD 77 FF      [19] 1229 	ld	-1 (ix), a
                            1230 ;src/lib/utilities.c:344: while (arr[j].score > pivot)
    0624 DD 7E E4      [19] 1231 	ld	a, -28 (ix)
-   0627 DD 96 F4      [19] 1232 	sub	a, -12 (ix)
+   0627 DD 96 EA      [19] 1232 	sub	a, -22 (ix)
    062A DD 7E E5      [19] 1233 	ld	a, -27 (ix)
-   062D DD 9E F5      [19] 1234 	sbc	a, -11 (ix)
+   062D DD 9E EB      [19] 1234 	sbc	a, -21 (ix)
    0630 DD 7E E6      [19] 1235 	ld	a, -26 (ix)
-   0633 DD 9E F6      [19] 1236 	sbc	a, -10 (ix)
+   0633 DD 9E EC      [19] 1236 	sbc	a, -20 (ix)
    0636 DD 7E E7      [19] 1237 	ld	a, -25 (ix)
-   0639 DD 9E F7      [19] 1238 	sbc	a, -9 (ix)
+   0639 DD 9E ED      [19] 1238 	sbc	a, -19 (ix)
    063C 30 08         [12] 1239 	jr	NC,00108$
                            1240 ;src/lib/utilities.c:345: j--;
-   063E DD 7E EF      [19] 1241 	ld	a, -17 (ix)
-   0641 DD 77 FA      [19] 1242 	ld	-6 (ix), a
+   063E DD 7E FF      [19] 1241 	ld	a, -1 (ix)
+   0641 DD 77 F6      [19] 1242 	ld	-10 (ix), a
    0644 18 9B         [12] 1243 	jr	00106$
    0646                    1244 00108$:
                            1245 ;src/lib/utilities.c:347: if (i >= j)
    0646 DD 7E E3      [19] 1246 	ld	a, -29 (ix)
-   0649 DD 96 FA      [19] 1247 	sub	a, -6 (ix)
+   0649 DD 96 F6      [19] 1247 	sub	a, -10 (ix)
    064C D2r37r07      [10] 1248 	jp	NC, 00111$
                            1249 ;src/lib/utilities.c:350: temp.score = arr[i].score;
-   064F DD 7E F8      [19] 1250 	ld	a, -8 (ix)
+   064F DD 7E FD      [19] 1250 	ld	a, -3 (ix)
    0652 C6 04         [ 7] 1251 	add	a, #0x04
-   0654 DD 77 F4      [19] 1252 	ld	-12 (ix), a
-   0657 DD 7E F9      [19] 1253 	ld	a, -7 (ix)
+   0654 DD 77 EA      [19] 1252 	ld	-22 (ix), a
+   0657 DD 7E FE      [19] 1253 	ld	a, -2 (ix)
    065A CE 00         [ 7] 1254 	adc	a, #0x00
-   065C DD 77 F5      [19] 1255 	ld	-11 (ix), a
-   065F DD 6E F2      [19] 1256 	ld	l,-14 (ix)
-   0662 DD 66 F3      [19] 1257 	ld	h,-13 (ix)
+   065C DD 77 EB      [19] 1255 	ld	-21 (ix), a
+   065F DD 6E F8      [19] 1256 	ld	l,-8 (ix)
+   0662 DD 66 F9      [19] 1257 	ld	h,-7 (ix)
    0665 4E            [ 7] 1258 	ld	c, (hl)
    0666 23            [ 6] 1259 	inc	hl
    0667 46            [ 7] 1260 	ld	b, (hl)
@@ -1262,8 +1262,8 @@
    0669 5E            [ 7] 1262 	ld	e, (hl)
    066A 23            [ 6] 1263 	inc	hl
    066B 56            [ 7] 1264 	ld	d, (hl)
-   066C DD 6E F4      [19] 1265 	ld	l,-12 (ix)
-   066F DD 66 F5      [19] 1266 	ld	h,-11 (ix)
+   066C DD 6E EA      [19] 1265 	ld	l,-22 (ix)
+   066F DD 66 EB      [19] 1266 	ld	h,-21 (ix)
    0672 71            [ 7] 1267 	ld	(hl), c
    0673 23            [ 6] 1268 	inc	hl
    0674 70            [ 7] 1269 	ld	(hl), b
@@ -1272,33 +1272,33 @@
    0677 23            [ 6] 1272 	inc	hl
    0678 72            [ 7] 1273 	ld	(hl), d
                            1274 ;src/lib/utilities.c:351: temp.width = arr[i].width;
-   0679 DD 7E F8      [19] 1275 	ld	a, -8 (ix)
+   0679 DD 7E FD      [19] 1275 	ld	a, -3 (ix)
    067C C6 08         [ 7] 1276 	add	a, #0x08
-   067E DD 77 ED      [19] 1277 	ld	-19 (ix), a
-   0681 DD 7E F9      [19] 1278 	ld	a, -7 (ix)
+   067E DD 77 EE      [19] 1277 	ld	-18 (ix), a
+   0681 DD 7E FE      [19] 1278 	ld	a, -2 (ix)
    0684 CE 00         [ 7] 1279 	adc	a, #0x00
-   0686 DD 77 EE      [19] 1280 	ld	-18 (ix), a
+   0686 DD 77 EF      [19] 1280 	ld	-17 (ix), a
    0689 FD 21 08 00   [14] 1281 	ld	iy, #0x0008
-   068D DD 5E FD      [19] 1282 	ld	e,-3 (ix)
-   0690 DD 56 FE      [19] 1283 	ld	d,-2 (ix)
+   068D DD 5E F4      [19] 1282 	ld	e,-12 (ix)
+   0690 DD 56 F5      [19] 1283 	ld	d,-11 (ix)
    0693 FD 19         [15] 1284 	add	iy, de
    0695 FD 4E 00      [19] 1285 	ld	c, 0 (iy)
-   0698 DD 6E ED      [19] 1286 	ld	l,-19 (ix)
-   069B DD 66 EE      [19] 1287 	ld	h,-18 (ix)
+   0698 DD 6E EE      [19] 1286 	ld	l,-18 (ix)
+   069B DD 66 EF      [19] 1287 	ld	h,-17 (ix)
    069E 71            [ 7] 1288 	ld	(hl), c
                            1289 ;src/lib/utilities.c:352: strcpy(temp.initials, arr[i].initials);
-   069F DD 5E EB      [19] 1290 	ld	e,-21 (ix)
-   06A2 DD 56 EC      [19] 1291 	ld	d,-20 (ix)
-   06A5 DD 6E FD      [19] 1292 	ld	l,-3 (ix)
-   06A8 DD 66 FE      [19] 1293 	ld	h,-2 (ix)
+   069F DD 5E F0      [19] 1290 	ld	e,-16 (ix)
+   06A2 DD 56 F1      [19] 1291 	ld	d,-15 (ix)
+   06A5 DD 6E F4      [19] 1292 	ld	l,-12 (ix)
+   06A8 DD 66 F5      [19] 1293 	ld	h,-11 (ix)
    06AB AF            [ 4] 1294 	xor	a, a
    06AC                    1295 00141$:
    06AC BE            [ 7] 1296 	cp	a, (hl)
    06AD ED A0         [16] 1297 	ldi
    06AF 20 FB         [12] 1298 	jr	NZ, 00141$
                            1299 ;src/lib/utilities.c:353: arr[i].score = arr[j].score;
-   06B1 DD 6E F0      [19] 1300 	ld	l,-16 (ix)
-   06B4 DD 66 F1      [19] 1301 	ld	h,-15 (ix)
+   06B1 DD 6E E8      [19] 1300 	ld	l,-24 (ix)
+   06B4 DD 66 E9      [19] 1301 	ld	h,-23 (ix)
    06B7 4E            [ 7] 1302 	ld	c, (hl)
    06B8 23            [ 6] 1303 	inc	hl
    06B9 46            [ 7] 1304 	ld	b, (hl)
@@ -1306,8 +1306,8 @@
    06BB 5E            [ 7] 1306 	ld	e, (hl)
    06BC 23            [ 6] 1307 	inc	hl
    06BD 56            [ 7] 1308 	ld	d, (hl)
-   06BE DD 6E F2      [19] 1309 	ld	l,-14 (ix)
-   06C1 DD 66 F3      [19] 1310 	ld	h,-13 (ix)
+   06BE DD 6E F8      [19] 1309 	ld	l,-8 (ix)
+   06C1 DD 66 F9      [19] 1310 	ld	h,-7 (ix)
    06C4 71            [ 7] 1311 	ld	(hl), c
    06C5 23            [ 6] 1312 	inc	hl
    06C6 70            [ 7] 1313 	ld	(hl), b
@@ -1316,59 +1316,59 @@
    06C9 23            [ 6] 1316 	inc	hl
    06CA 72            [ 7] 1317 	ld	(hl), d
                            1318 ;src/lib/utilities.c:354: arr[i].width = arr[j].width;
-   06CB DD 7E FB      [19] 1319 	ld	a, -5 (ix)
+   06CB DD 7E FA      [19] 1319 	ld	a, -6 (ix)
    06CE C6 08         [ 7] 1320 	add	a, #0x08
    06D0 4F            [ 4] 1321 	ld	c, a
-   06D1 DD 7E FC      [19] 1322 	ld	a, -4 (ix)
+   06D1 DD 7E FB      [19] 1322 	ld	a, -5 (ix)
    06D4 CE 00         [ 7] 1323 	adc	a, #0x00
    06D6 47            [ 4] 1324 	ld	b, a
    06D7 0A            [ 7] 1325 	ld	a, (bc)
    06D8 FD 77 00      [19] 1326 	ld	0 (iy), a
                            1327 ;src/lib/utilities.c:355: strcpy(arr[i].initials, arr[j].initials);
-   06DB DD 5E FD      [19] 1328 	ld	e,-3 (ix)
-   06DE DD 56 FE      [19] 1329 	ld	d,-2 (ix)
-   06E1 DD 6E FB      [19] 1330 	ld	l,-5 (ix)
-   06E4 DD 66 FC      [19] 1331 	ld	h,-4 (ix)
+   06DB DD 5E F4      [19] 1328 	ld	e,-12 (ix)
+   06DE DD 56 F5      [19] 1329 	ld	d,-11 (ix)
+   06E1 DD 6E FA      [19] 1330 	ld	l,-6 (ix)
+   06E4 DD 66 FB      [19] 1331 	ld	h,-5 (ix)
    06E7 C5            [11] 1332 	push	bc
    06E8 AF            [ 4] 1333 	xor	a, a
    06E9                    1334 00142$:
    06E9 BE            [ 7] 1335 	cp	a, (hl)
    06EA ED A0         [16] 1336 	ldi
    06EC 20 FB         [12] 1337 	jr	NZ, 00142$
-   06EE DD 5E F4      [19] 1338 	ld	e,-12 (ix)
-   06F1 DD 56 F5      [19] 1339 	ld	d,-11 (ix)
-   06F4 21 1C 00      [10] 1340 	ld	hl, #0x001c
+   06EE DD 5E EA      [19] 1338 	ld	e,-22 (ix)
+   06F1 DD 56 EB      [19] 1339 	ld	d,-21 (ix)
+   06F4 21 12 00      [10] 1340 	ld	hl, #0x0012
    06F7 39            [11] 1341 	add	hl, sp
    06F8 EB            [ 4] 1342 	ex	de, hl
    06F9 01 04 00      [10] 1343 	ld	bc, #0x0004
    06FC ED B0         [21] 1344 	ldir
-   06FE DD 5E F0      [19] 1345 	ld	e,-16 (ix)
-   0701 DD 56 F1      [19] 1346 	ld	d,-15 (ix)
-   0704 21 1C 00      [10] 1347 	ld	hl, #0x001c
+   06FE DD 5E E8      [19] 1345 	ld	e,-24 (ix)
+   0701 DD 56 E9      [19] 1346 	ld	d,-23 (ix)
+   0704 21 12 00      [10] 1347 	ld	hl, #0x0012
    0707 39            [11] 1348 	add	hl, sp
    0708 01 04 00      [10] 1349 	ld	bc, #0x0004
    070B ED B0         [21] 1350 	ldir
    070D C1            [10] 1351 	pop	bc
                            1352 ;src/lib/utilities.c:357: arr[j].width = temp.width;
-   070E DD 6E ED      [19] 1353 	ld	l,-19 (ix)
-   0711 DD 66 EE      [19] 1354 	ld	h,-18 (ix)
+   070E DD 6E EE      [19] 1353 	ld	l,-18 (ix)
+   0711 DD 66 EF      [19] 1354 	ld	h,-17 (ix)
    0714 7E            [ 7] 1355 	ld	a, (hl)
    0715 02            [ 7] 1356 	ld	(bc), a
                            1357 ;src/lib/utilities.c:358: strcpy(arr[j].initials, temp.initials);
-   0716 DD 5E FB      [19] 1358 	ld	e,-5 (ix)
-   0719 DD 56 FC      [19] 1359 	ld	d,-4 (ix)
-   071C DD 6E E8      [19] 1360 	ld	l,-24 (ix)
-   071F DD 66 E9      [19] 1361 	ld	h,-23 (ix)
+   0716 DD 5E FA      [19] 1358 	ld	e,-6 (ix)
+   0719 DD 56 FB      [19] 1359 	ld	d,-5 (ix)
+   071C DD 6E F2      [19] 1360 	ld	l,-14 (ix)
+   071F DD 66 F3      [19] 1361 	ld	h,-13 (ix)
    0722 AF            [ 4] 1362 	xor	a, a
    0723                    1363 00143$:
    0723 BE            [ 7] 1364 	cp	a, (hl)
    0724 ED A0         [16] 1365 	ldi
    0726 20 FB         [12] 1366 	jr	NZ, 00143$
                            1367 ;src/lib/utilities.c:340: for (i = 0, j = len - 1;; i++, j--) {
-   0728 DD 7E EA      [19] 1368 	ld	a, -22 (ix)
+   0728 DD 7E F7      [19] 1368 	ld	a, -9 (ix)
    072B DD 77 E3      [19] 1369 	ld	-29 (ix), a
-   072E DD 7E EF      [19] 1370 	ld	a, -17 (ix)
-   0731 DD 77 FF      [19] 1371 	ld	-1 (ix), a
+   072E DD 7E FF      [19] 1370 	ld	a, -1 (ix)
+   0731 DD 77 FC      [19] 1371 	ld	-4 (ix), a
    0734 C3r82r05      [10] 1372 	jp	00103$
    0737                    1373 00111$:
                            1374 ;src/lib/utilities.c:361: u_quicksort(arr, i);
@@ -1387,8 +1387,8 @@
    074E 47            [ 4] 1387 	ld	b, a
    074F C5            [11] 1388 	push	bc
    0750 33            [ 6] 1389 	inc	sp
-   0751 DD 6E FD      [19] 1390 	ld	l,-3 (ix)
-   0754 DD 66 FE      [19] 1391 	ld	h,-2 (ix)
+   0751 DD 6E F4      [19] 1390 	ld	l,-12 (ix)
+   0754 DD 66 F5      [19] 1391 	ld	h,-11 (ix)
    0757 E5            [11] 1392 	push	hl
    0758 CDr12r05      [17] 1393 	call	_u_quicksort
    075B F1            [10] 1394 	pop	af
